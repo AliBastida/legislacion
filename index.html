@@ -154,9 +154,9 @@
 
 <script>
 // ==========================
-//  Banco de preguntas (50)
-//  Formato: { q: string, options: [a,b,c], answer: index }
-//  * Las opciones se barajan en runtime si está activado.
+//  Question bank (normalized)
+//  Format: { q: string, o: [a,b,c], a: index }
+//  * Options are shuffled at runtime if enabled.
 // ==========================
 const BANK = [
   {q:"La Organización de Aviación Civil Internacional (OACI) se creó con el objetivo de:",o:["Regular las operaciones aéreas militares a nivel mundial.","Fomentar el desarrollo seguro y ordenado de la aviación civil internacional.","Coordinar la actividad de las aerolíneas europeas en materia de tarifas."],a:1},
@@ -208,57 +208,57 @@ const BANK = [
   {q:"La normativa sobre servicios de navegación aérea se recoge en:",o:["El Reglamento del Aire (RD 1180/2018).","El Anexo 12 de la OACI.","El Reglamento (UE) 996/2010."],a:0},
   {q:"La CEAC actúa en el marco de:",o:["La OACI.","La OTAN.","La ONU."],a:0},
   {q:"¿Cuál de las siguientes entidades españolas se encarga de la gestión del espacio aéreo?",o:["ENAIRE.","AENA.","AESA."],a:0},
-  {q:"El Consejo de la OACI está compuesto por:", options: ["33 Estados elegidos por la Asamblea teniendo en cuenta la equidad geográfica.", "36 Estados elegidos por la Asamblea en representación de los principales proveedores, usuarios y regiones geográficas.", "28 Estados permanentes, más 8 rotatorios designados por el Secretario General."], answer: 1 },
-  {q:"La función principal del Air Navigation Commission (ANC) dentro de la OACI es:", options: ["Establecer acuerdos internacionales sobre transporte aéreo comercial.", "Asistir al Consejo en la adopción y revisión de las SARPs y documentación técnica.", "Coordinar las inspecciones de seguridad de los Estados miembros."], answer: 1 },
-  { q: "El Convenio de Chicago de 1944 reconoce la soberanía completa y exclusiva de cada Estado sobre:", options: ["El espacio aéreo que se extiende sobre su territorio.", "El espacio aéreo hasta los 60.000 pies de altitud.", "La totalidad del espacio aéreo internacional."], answer: 0 },
-  { q: "El Anexo 19 al Convenio de Chicago se refiere a:", options: ["Seguridad operacional (Safety Management).", "Seguridad de la aviación frente a actos ilícitos (Security).", "Investigación de accidentes e incidentes."], answer: 0 },
-  { q: "En el marco de la UE, la EASA puede emitir Opinions, Decision y AMC/GM. Estas últimas:", options: ["Son de aplicación obligatoria en todos los Estados miembros.", "Constituyen material interpretativo y guía no vinculante.", "Solo aplican a operadores comerciales de gran tamaño."], answer: 1 },
-  { q: "El objetivo del Reglamento (UE) 2018/1139 es:", options: ["Armonizar las normas sobre transporte terrestre de mercancías peligrosas.", "Establecer las bases de un nivel uniforme de seguridad aérea en la Unión.", "Definir las condiciones para la operación de aeronaves militares."], answer: 1 },
-  { q: "La CEAC (Conferencia Europea de Aviación Civil) actúa principalmente como:", options: ["Órgano ejecutivo de la OACI en Europa.", "Foro de cooperación intergubernamental en materia de aviación civil europea.", "Agencia de certificación y supervisión aérea."], answer: 1 },
-  { q: "¿Qué instrumento jurídico de la UE tiene efecto directo y obligatorio sin transposición?", options: ["Reglamento.", "Directiva.", "Decisión."], answer: 0 },
-  { q: "El Cielo Único Europeo (Single European Sky) fue impulsado con el objetivo de:", options: ["Integrar la gestión del tráfico aéreo civil y militar en un marco común europeo.", "Unificar los sistemas de propulsión aeronáutica.", "Centralizar la propiedad de las aerolíneas."], answer: 0 },
-  { q: "EUROCONTROL actúa como:", options: ["Agencia intergubernamental técnica, responsable del NM (Network Manager) europeo.", "Agencia dependiente de la Comisión Europea con funciones regulatorias.", "Dirección ejecutiva de la EASA."], answer: 0 },
-  { q: "El Doc 7300 de la OACI contiene:", options: ["Las Especificaciones Técnicas de la aviación civil internacional.", "El texto del Convenio de Chicago y sus enmiendas.", "El Reglamento de la CEAC en su versión consolidada."], answer: 1 },
-  { q: "El Anexo 13 de la OACI regula:", options: ["La investigación de accidentes e incidentes de aviación.", "La certificación de aeronaves y operadores.", "La meteorología aeronáutica."], answer: 0 },
-  { q: "Las Normas (SARPs) publicadas por la OACI deben ser:", options: ["Incorporadas obligatoriamente en la normativa de cada Estado, sin excepción.", "Adoptadas o notificadas las diferencias al Consejo de la OACI.", "Aplicadas únicamente por los Estados miembros de la CEAC."], answer: 1 },
-  { q: "AESA ejerce la autoridad en materia de seguridad aérea en España en nombre de:", options: ["La Unión Europea y la OACI conjuntamente.", "El Estado español, dentro del marco normativo europeo.", "La Agencia Internacional de Seguridad Aérea."], answer: 1 },
-  { q: "El Real Decreto 1180/2018 adapta la normativa española al:", options: ["Reglamento (UE) 923/2012 (SERA).", "Reglamento (UE) 996/2010.", "Reglamento (CE) 216/2008."], answer: 0 },
-  { q: "La figura jurídica de ENAIRE se define como:", options: ["Sociedad mercantil estatal dependiente de la SEPI.", "Entidad pública empresarial adscrita al Ministerio de Transportes.", "Autoridad reguladora independiente de aviación civil."], answer: 1 },
-  { q: "La autoridad competente para la publicación del AIP (España) es:", options: ["AESA.", "ENAIRE.", "AENA."], answer: 1 },
-  { q: "El Reglamento (UE) 996/2010 versa sobre:", options: ["Investigación y prevención de accidentes e incidentes en la aviación civil.", "Certificación de aeródromos.", "Gestión ambiental de aeropuertos."], answer: 0 },
-  { q: "El Artículo 1 del Convenio de Chicago establece:", options: ["El reconocimiento de la soberanía de la OACI sobre el espacio aéreo internacional.", "La soberanía completa y exclusiva de cada Estado sobre el espacio aéreo de su territorio.", "La libertad de sobrevuelo sin restricciones entre Estados miembros."], answer: 1 },
-  { q: "Los Estados miembros de la CEAC:", options: ["Están todos dentro de la UE.", "Pueden incluir países no pertenecientes a la UE.", "Son exclusivamente europeos occidentales."], answer: 1 },
-  { q: "El término Safety según OACI hace referencia a:", options: ["Protección contra actos ilícitos.", "Prevención de accidentes e incidentes.", "Seguridad nacional en aeropuertos."], answer: 1 },
-  { q: "Los Estados deben notificar sus diferencias respecto a las SARPs mediante:", options: ["El Formulario de Diferencias (Formulario 'Dif-OACI').", "Una nota verbal a la Asamblea.", "Una enmienda al Convenio."], answer: 0 },
-  { q: "El Reglamento del Aire (SERA) se aplica en:", options: ["Todos los Estados miembros de la UE y del Espacio Económico Europeo.", "Solo a los Estados OACI del continente europeo.", "Únicamente a operadores de aviación comercial."], answer: 0 },
-  { q: "El Anexo 14 Volumen II se refiere a:", options: ["Helipuertos.", "Aeródromos certificados.", "Aeronaves ultraligeras."], answer: 0 },
-  { q: "El Consejo de la OACI adopta SARPs con mayoría de:", options: ["Dos tercios de los Estados presentes.", "Mayoría simple.", "Unanimidad."], answer: 0 },
-  { q: "La responsabilidad sobre la seguridad operacional de las operaciones aéreas recae en:", options: ["La OACI directamente.", "El Estado de Operador.", "El Estado de Registro."], answer: 1 },
-  { q: "El European Aviation Safety Plan (EASP) tiene carácter:", options: ["No vinculante, como guía estratégica común de seguridad.", "Normativo y obligatorio.", "Exclusivo para operadores comerciales."], answer: 0 },
-  { q: "Las Directivas de la UE deben:", options: ["Ser transpuestas por cada Estado miembro a su legislación nacional.", "Aplicarse directamente sin transposición.", "Adoptarse solo por los Estados voluntariamente adheridos."], answer: 0 },
-  { q: "La función de 'Network Manager' que ejerce EUROCONTROL fue asignada por:", options: ["La OACI.", "La Comisión Europea.", "El Consejo de la CEAC."], answer: 1 },
-  { q: "En España, la legislación aeronáutica civil se encuentra principalmente en:", options: ["La Ley 48/1960 de Navegación Aérea.", "La Ley 9/2010 de Servicios Ferroviarios.", "El Reglamento (UE) 923/2012."], answer: 0 },
+  {q:"El Consejo de la OACI está compuesto por:", o:["33 Estados elegidos por la Asamblea teniendo en cuenta la equidad geográfica.", "36 Estados elegidos por la Asamblea en representación de los principales proveedores, usuarios y regiones geográficas.", "28 Estados permanentes, más 8 rotatorios designados por el Secretario General."], a: 1 },
+  {q:"La función principal del Air Navigation Commission (ANC) dentro de la OACI es:", o:["Establecer acuerdos internacionales sobre transporte aéreo comercial.", "Asistir al Consejo en la adopción y revisión de las SARPs y documentación técnica.", "Coordinar las inspecciones de seguridad de los Estados miembros."], a: 1 },
+  { q: "El Convenio de Chicago de 1944 reconoce la soberanía completa y exclusiva de cada Estado sobre:", o: ["El espacio aéreo que se extiende sobre su territorio.", "El espacio aéreo hasta los 60.000 pies de altitud.", "La totalidad del espacio aéreo internacional."], a: 0 },
+  { q: "El Anexo 19 al Convenio de Chicago se refiere a:", o: ["Seguridad operacional (Safety Management).", "Seguridad de la aviación frente a actos ilícitos (Security).", "Investigación de accidentes e incidentes."], a: 0 },
+  { q: "En el marco de la UE, la EASA puede emitir Opinions, Decision y AMC/GM. Estas últimas:", o: ["Son de aplicación obligatoria en todos los Estados miembros.", "Constituyen material interpretativo y guía no vinculante.", "Solo aplican a operadores comerciales de gran tamaño."], a: 1 },
+  { q: "El objetivo del Reglamento (UE) 2018/1139 es:", o: ["Armonizar las normas sobre transporte terrestre de mercancías peligrosas.", "Establecer las bases de un nivel uniforme de seguridad aérea en la Unión.", "Definir las condiciones para la operación de aeronaves militares."], a: 1 },
+  { q: "La CEAC (Conferencia Europea de Aviación Civil) actúa principalmente como:", o: ["Órgano ejecutivo de la OACI en Europa.", "Foro de cooperación intergubernamental en materia de aviación civil europea.", "Agencia de certificación y supervisión aérea."], a: 1 },
+  { q: "¿Qué instrumento jurídico de la UE tiene efecto directo y obligatorio sin transposición?", o: ["Reglamento.", "Directiva.", "Decisión."], a: 0 },
+  { q: "El Cielo Único Europeo (Single European Sky) fue impulsado con el objetivo de:", o: ["Integrar la gestión del tráfico aéreo civil y militar en un marco común europeo.", "Unificar los sistemas de propulsión aeronáutica.", "Centralizar la propiedad de las aerolíneas."], a: 0 },
+  { q: "EUROCONTROL actúa como:", o: ["Agencia intergubernamental técnica, responsable del NM (Network Manager) europeo.", "Agencia dependiente de la Comisión Europea con funciones regulatorias.", "Dirección ejecutiva de la EASA."], a: 0 },
+  { q: "El Doc 7300 de la OACI contiene:", o: ["Las Especificaciones Técnicas de la aviación civil internacional.", "El texto del Convenio de Chicago y sus enmiendas.", "El Reglamento de la CEAC en su versión consolidada."], a: 1 },
+  { q: "El Anexo 13 de la OACI regula:", o: ["La investigación de accidentes e incidentes de aviación.", "La certificación de aeronaves y operadores.", "La meteorología aeronáutica."], a: 0 },
+  { q: "Las Normas (SARPs) publicadas por la OACI deben ser:", o: ["Incorporadas obligatoriamente en la normativa de cada Estado, sin excepción.", "Adoptadas o notificadas las diferencias al Consejo de la OACI.", "Aplicadas únicamente por los Estados miembros de la CEAC."], a: 1 },
+  { q: "AESA ejerce la autoridad en materia de seguridad aérea en España en nombre de:", o: ["La Unión Europea y la OACI conjuntamente.", "El Estado español, dentro del marco normativo europeo.", "La Agencia Internacional de Seguridad Aérea."], a: 1 },
+  { q: "El Real Decreto 1180/2018 adapta la normativa española al:", o: ["Reglamento (UE) 923/2012 (SERA).", "Reglamento (UE) 996/2010.", "Reglamento (CE) 216/2008."], a: 0 },
+  { q: "La figura jurídica de ENAIRE se define como:", o: ["Sociedad mercantil estatal dependiente de la SEPI.", "Entidad pública empresarial adscrita al Ministerio de Transportes.", "Autoridad reguladora independiente de aviación civil."], a: 1 },
+  { q: "La autoridad competente para la publicación del AIP (España) es:", o: ["AESA.", "ENAIRE.", "AENA."], a: 1 },
+  { q: "El Reglamento (UE) 996/2010 versa sobre:", o: ["Investigación y prevención de accidentes e incidentes en la aviación civil.", "Certificación de aeródromos.", "Gestión ambiental de aeropuertos."], a: 0 },
+  { q: "El Artículo 1 del Convenio de Chicago establece:", o: ["El reconocimiento de la soberanía de la OACI sobre el espacio aéreo internacional.", "La soberanía completa y exclusiva de cada Estado sobre el espacio aéreo de su territorio.", "La libertad de sobrevuelo sin restricciones entre Estados miembros."], a: 1 },
+  { q: "Los Estados miembros de la CEAC:", o: ["Están todos dentro de la UE.", "Pueden incluir países no pertenecientes a la UE.", "Son exclusivamente europeos occidentales."], a: 1 },
+  { q: "El término Safety según OACI hace referencia a:", o: ["Protección contra actos ilícitos.", "Prevención de accidentes e incidentes.", "Seguridad nacional en aeropuertos."], a: 1 },
+  { q: "Los Estados deben notificar sus diferencias respecto a las SARPs mediante:", o: ["El Formulario de Diferencias (Formulario 'Dif-OACI').", "Una nota verbal a la Asamblea.", "Una enmienda al Convenio."], a: 0 },
+  { q: "El Reglamento del Aire (SERA) se aplica en:", o: ["Todos los Estados miembros de la UE y del Espacio Económico Europeo.", "Solo a los Estados OACI del continente europeo.", "Únicamente a operadores de aviación comercial."], a: 0 },
+  { q: "El Anexo 14 Volumen II se refiere a:", o: ["Helipuertos.", "Aeródromos certificados.", "Aeronaves ultraligeras."], a: 0 },
+  { q: "El Consejo de la OACI adopta SARPs con mayoría de:", o: ["Dos tercios de los Estados presentes.", "Mayoría simple.", "Unanimidad."], a: 0 },
+  { q: "La responsabilidad sobre la seguridad operacional de las operaciones aéreas recae en:", o: ["La OACI directamente.", "El Estado de Operador.", "El Estado de Registro."], a: 1 },
+  { q: "El European Aviation Safety Plan (EASP) tiene carácter:", o: ["No vinculante, como guía estratégica común de seguridad.", "Normativo y obligatorio.", "Exclusivo para operadores comerciales."], a: 0 },
+  { q: "Las Directivas de la UE deben:", o: ["Ser transpuestas por cada Estado miembro a su legislación nacional.", "Aplicarse directamente sin transposición.", "Adoptarse solo por los Estados voluntariamente adheridos."], a: 0 },
+  { q: "La función de 'Network Manager' que ejerce EUROCONTROL fue asignada por:", o: ["La OACI.", "La Comisión Europea.", "El Consejo de la CEAC."], a: 1 },
+  { q: "En España, la legislación aeronáutica civil se encuentra principalmente en:", o: ["La Ley 48/1960 de Navegación Aérea.", "La Ley 9/2010 de Servicios Ferroviarios.", "El Reglamento (UE) 923/2012."], a: 0 },
 
-  { q: "La sede de la OACI se encuentra en:", options: ["Montreal.", "Bruselas.", "Estrasburgo."], answer: 0 },
-  { q: "La AESA se creó en el año:", options: ["2008.", "2000.", "2015."], answer: 0 },
-  { q: "La EASA tiene su sede en:", options: ["Colonia (Alemania).", "Bruselas (Bélgica).", "Madrid (España)."], answer: 0 },
-  { q: "El Doc. 8168 de la OACI contiene:", options: ["Procedimientos de vuelo (PANS-OPS).", "Reglas del aire.", "Normas de diseño de aeródromos."], answer: 0 },
-  { q: "AENA S.M.E. gestiona:", options: ["Los aeropuertos de interés general en España.", "Las rutas ATS internacionales.", "El control en ruta."], answer: 0 },
-  { q: "La CEAC se fundó en:", options: ["1955.", "1960.", "1972."], answer: 0 },
-  { q: "El Estado de Matrícula tiene la obligación de:", options: ["Mantener actualizado el certificado de aeronavegabilidad.", "Designar el personal ATC.", "Controlar la emisión de NOTAM."], answer: 0 },
-  { q: "La DGAC española depende de:", options: ["El Ministerio de Transportes y Movilidad Sostenible.", "El Ministerio de Defensa.", "La EASA."], answer: 0 },
-  { q: "Los Anexos OACI tienen como finalidad:", options: ["Contener las SARPs y recomendaciones técnicas.", "Establecer tratados de cooperación.", "Regular exclusivamente la aviación militar."], answer: 0 },
-  { q: "El Cielo Único Europeo busca:", options: ["Reducir la fragmentación del espacio aéreo europeo.", "Aumentar las tasas aeroportuarias.", "Crear una compañía aérea común."], answer: 0 },
-  { q: "La OACI fue creada en el año:", options: ["1944.", "1955.", "1930."], answer: 0 },
-  { q: "El acrónimo OACI corresponde a:", options: ["Organización Aeronáutica Civil Internacional.", "Organización de Aviación Civil Internacional.", "Oficina Aérea Civil Internacional."], answer: 1 },
-  { q: "AESA significa:", options: ["Agencia Española de Seguridad Aeronáutica.", "Agencia Estatal de Seguridad Aérea.", "Autoridad Española de Servicios Aeronáuticos."], answer: 1 },
-  { q: "ENAIRE gestiona:", options: ["Los servicios de navegación aérea.", "Los aeropuertos.", "Las inspecciones de vuelo."], answer: 0 },
-  { q: "AENA S.M.E. es:", options: ["Una sociedad mercantil estatal.", "Una agencia europea.", "Un organismo militar."], answer: 0 },
-  { q: "EUROCONTROL coordina principalmente:", options: ["El flujo de tráfico aéreo europeo.", "La formación de pilotos.", "La inspección de aeródromos."], answer: 0 },
-  { q: "La EASA regula la seguridad:", options: ["Aérea civil en la Unión Europea.", "Militar en Europa.", "De aeropuertos privados."], answer: 0 },
-  { q: "El número de Anexos OACI es:", options: ["19.", "12.", "21."], answer: 0 },
-  { q: "El Convenio de Chicago fue firmado por:", options: ["52 Estados.", "27 Estados.", "33 Estados."], answer: 0 },
-  { q: "El idioma oficial de trabajo de la OACI incluye:", options: ["Inglés, francés, español, ruso, árabe y chino.", "Inglés y francés.", "Inglés, alemán y francés."], answer: 0 }
+  { q: "La sede de la OACI se encuentra en:", o: ["Montreal.", "Bruselas.", "Estrasburgo."], a: 0 },
+  { q: "La AESA se creó en el año:", o: ["2008.", "2000.", "2015."], a: 0 },
+  { q: "La EASA tiene su sede en:", o: ["Colonia (Alemania).", "Bruselas (Bélgica).", "Madrid (España)."], a: 0 },
+  { q: "El Doc. 8168 de la OACI contiene:", o: ["Procedimientos de vuelo (PANS-OPS).", "Reglas del aire.", "Normas de diseño de aeródromos."], a: 0 },
+  { q: "AENA S.M.E. gestiona:", o: ["Los aeropuertos de interés general en España.", "Las rutas ATS internacionales.", "El control en ruta."], a: 0 },
+  { q: "La CEAC se fundó en:", o: ["1955.", "1960.", "1972."], a: 0 },
+  { q: "El Estado de Matrícula tiene la obligación de:", o: ["Mantener actualizado el certificado de aeronavegabilidad.", "Designar el personal ATC.", "Controlar la emisión de NOTAM."], a: 0 },
+  { q: "La DGAC española depende de:", o: ["El Ministerio de Transportes y Movilidad Sostenible.", "El Ministerio de Defensa.", "La EASA."], a: 0 },
+  { q: "Los Anexos OACI tienen como finalidad:", o: ["Contener las SARPs y recomendaciones técnicas.", "Establecer tratados de cooperación.", "Regular exclusivamente la aviación militar."], a: 0 },
+  { q: "El Cielo Único Europeo busca:", o: ["Reducir la fragmentación del espacio aéreo europeo.", "Aumentar las tasas aeroportuarias.", "Crear una compañía aérea común."], a: 0 },
+  { q: "La OACI fue creada en el año:", o: ["1944.", "1955.", "1930."], a: 0 },
+  { q: "El acrónimo OACI corresponde a:", o: ["Organización Aeronáutica Civil Internacional.", "Organización de Aviación Civil Internacional.", "Oficina Aérea Civil Internacional."], a: 1 },
+  { q: "AESA significa:", o: ["Agencia Española de Seguridad Aeronáutica.", "Agencia Estatal de Seguridad Aérea.", "Autoridad Española de Servicios Aeronáuticos."], a: 1 },
+  { q: "ENAIRE gestiona:", o: ["Los servicios de navegación aérea.", "Los aeropuertos.", "Las inspecciones de vuelo."], a: 0 },
+  { q: "AENA S.M.E. es:", o: ["Una sociedad mercantil estatal.", "Una agencia europea.", "Un organismo militar."], a: 0 },
+  { q: "EUROCONTROL coordina principalmente:", o: ["El flujo de tráfico aéreo europeo.", "La formación de pilotos.", "La inspección de aeródromos."], a: 0 },
+  { q: "La EASA regula la seguridad:", o: ["Aérea civil en la Unión Europea.", "Militar en Europa.", "De aeropuertos privados."], a: 0 },
+  { q: "El número de Anexos OACI es:", o: ["19.", "12.", "21."], a: 0 },
+  { q: "El Convenio de Chicago fue firmado por:", o: ["52 Estados.", "27 Estados.", "33 Estados."], a: 0 },
+  { q: "El idioma oficial de trabajo de la OACI incluye:", o: ["Inglés, francés, español, ruso, árabe y chino.", "Inglés y francés.", "Inglés, alemán y francés."], a: 0 },
   {q:"El principal objetivo de la OACI es:",o:["Asegurar el desarrollo seguro y ordenado de la aviación civil internacional.","Coordinar la industria aeronáutica militar.","Supervisar los aeropuertos europeos."],a:0}
 ];
 
@@ -318,9 +318,13 @@ function showToast(msg){ toast.textContent=msg; toast.classList.add('show'); set
 function formatTime(s){ const m=Math.floor(s/60).toString().padStart(2,'0'); const r=(s%60).toString().padStart(2,'0'); return `${m}:${r}`; }
 
 function setupQuestions(){
-  let pool = chkShuffleAll.checked ? shuffle(BANK) : [...BANK];
+  // Build the working set and (optionally) shuffle question order
+  const pool = chkShuffleAll.checked ? shuffle(BANK) : [...BANK];
   questions = pool.map(item=>{
-    const base = { q:item.q };
+    // Validate structure early (defensive programming)
+    if (!item || typeof item.q !== 'string' || !Array.isArray(item.o) || item.o.length !== 3 || typeof item.a !== 'number'){
+      throw new Error(`Invalid question shape: ${JSON.stringify(item)}`);
+    }
     let optIdx=[0,1,2];
     if (chkRandomizeOpts.checked) optIdx = shuffle(optIdx);
     const options = optIdx.map(i=>item.o[i]);
@@ -364,15 +368,15 @@ function renderQuestion(){
 function selectOption(i){
   const prev = answers[idx];
   answers[idx] = i;
-  if (studyMode){ // feedback inmediato y actualización de score incremental
+  if (studyMode){ // immediate feedback and incremental scoring update
     const q = questions[idx];
     const nodes = optionsEl.querySelectorAll('.opt');
     nodes.forEach(n=>n.classList.remove('correct','wrong'));
     if (i === q.a){
       nodes[i].classList.add('correct');
-      if (prev!==q.a){ // si antes no estaba correcto, ajustar score
-        if (prev===-1) score += 1; else if (prev!==q.a) { // pasó de mal a bien
-          score += 1 + 0.3; // compensar penalización previa
+      if (prev!==q.a){ // adjust score only if previous state wasn't already correct
+        if (prev===-1) score += 1; else if (prev!==q.a) { // went from wrong to right
+          score += 1 + 0.3; // compensate previous penalty
         }
       }
       showToast('✓ Correcto (+1)');
@@ -380,8 +384,8 @@ function selectOption(i){
       nodes[i].classList.add('wrong');
       nodes[q.a].classList.add('correct');
       if (prev===-1){ score -= 0.3; }
-      else if (prev===q.a){ score -= (1+0.3); } // pasó de bien a mal
-      // si cambió de mal a mal, no cambia score
+      else if (prev===q.a){ score -= (1+0.3); } // went from right to wrong
+      // wrong to wrong: no change
       showToast('✗ Incorrecto (−0,3)');
     }
     scoreEl.textContent = score.toFixed(1);
@@ -409,11 +413,8 @@ function computeResults(){
 function finishQuiz(){
   finishedAt = new Date();
   const {c,w,b,s} = computeResults();
-  // stop timer
   if (timerId) clearInterval(timerId);
-  // If exam mode, update score now
   if (!studyMode){ score=s; scoreEl.textContent = score.toFixed(1); }
-  // UI swap
   quizScreen.classList.add('hidden');
   resultScreen.classList.remove('hidden');
   statCorrect.textContent = c; statWrong.textContent=w; statBlank.textContent=b; statScore.textContent=s.toFixed(1);
@@ -431,7 +432,7 @@ function saveHistory(item){
     arr.unshift(item);
     while(arr.length>20) arr.pop();
     localStorage.setItem(key, JSON.stringify(arr));
-  }catch(e){}
+  }catch(e){/* no-op */}
 }
 
 function renderHistory(){
@@ -485,7 +486,7 @@ btnQuit.addEventListener('click', quitToStart);
 btnClear.addEventListener('click', clearCurrent);
 btnExport.addEventListener('click', exportResults);
 btnClearLS.addEventListener('click', ()=>{ localStorage.removeItem('ops_quiz_history_v1'); renderHistory(); showToast('Historial borrado'); });
-btnReview.addEventListener('click', ()=>{ // volver al quiz en modo revisión (estudio)
+btnReview.addEventListener('click', ()=>{ // switch to review (study) mode
   studyMode = true; modeBadge.textContent='Modo: Estudio'; resultScreen.classList.add('hidden'); quizScreen.classList.remove('hidden'); renderQuestion(); showToast('Revisión activada');
 });
 btnRestart.addEventListener('click', ()=>{ startScreen.classList.remove('hidden'); resultScreen.classList.add('hidden'); });
